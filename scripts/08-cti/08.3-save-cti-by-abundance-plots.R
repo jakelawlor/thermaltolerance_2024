@@ -2,13 +2,14 @@
 
 library(ggplot2)
 library(patchwork)
-
+library(dplyr)
+theme_set(ggthemes::theme_few())
 
 # upload plots ------------------------------------------------------------
-p1 <- readRDS("outputs/cti/cti_by_abundance_plot.rds") +
-  labs(title = "Total CTI with abundance data")
+p1 <- readRDS("outputs/cti/cti_by_abundance_plot.rds") 
 p2 <- readRDS("outputs/cti/p_by_level_by_abundance.rds") 
 
+p1 <- p1 + labs(title = "a) Overall CTI over time")
 
 # merge  ------------------------------------------------------------------
 pfull <- (p1 | p2) + plot_layout(widths = c(1,1))

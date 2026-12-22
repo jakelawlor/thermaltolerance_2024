@@ -24,6 +24,7 @@ pa_hs <- pa_therm_filtered%>%
   mutate(organism = paste(G, Species)) %>%
   select(-G, -Genus, -Species) %>%
   mutate(tidalheight = (13.5-level)*.3048)  
+pa_hs %>% glimpse()
 rm(pa_therm_filtered)
 
 # find for only counts dataset
@@ -64,12 +65,16 @@ hs_quants_cover <- pa_hs_cover %>%
   group_by(organism, year, total_count) %>%
   
   # find distributions of height occurrences 
-  summarize(heightmax = max(tidalheight),
+  summarize(#total_year_count = n(),
+            heightmax = max(tidalheight),
             height95 = quantile(tidalheight,.95),
             heightmed = median(tidalheight),
             heightmean = mean(tidalheight),
             height05 = quantile(tidalheight,.05),
             heightmin = min(tidalheight)) %>%
+  
+  # filter out individual years with <5 counts
+  # filter(total_year_count > 5) %>%
   
   # filter to organisms present in 10+ years
   group_by(organism) %>%

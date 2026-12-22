@@ -73,7 +73,7 @@ counts3 <- counts2 %>%
   mutate(year_zero = year - ( min(year)-1)) %>%
   
   # translate level into tidal height
-  mutate(tidalheight = (13-level)*.348)  
+  mutate(tidalheight = (13.5-level)*0.3048)  
 
 counts3 %>% glimpse()
 counts3 %>% filter(is.na(countnum))
@@ -143,8 +143,7 @@ counts6 <- counts5 %>%
   select(-n_years_level_sampled)
 rm(counts5, levels_sampled)
 counts6 %>% distinct(level,tidalheight) %>% arrange(level)
-# we end with levels 0-14 (e.g., tidalheights  4.52 to -3.48ft)
-
+# we end with levels 5-13
 
 
 # translate count to density per m sq ----------------------------------------
@@ -163,3 +162,5 @@ readr::write_csv(counts7,
                             "count-data-prepped-for-model_HS.csv"))
 
 rm(list = ls())
+
+

@@ -64,7 +64,7 @@ cover3 <- cover2 %>%
   mutate(year_zero = year - ( min(year)-1)) %>%
   
   # translate level into tidal height
-  mutate(tidalheight = (13-level)*.348)  
+  mutate(tidalheight = (13.5-level)*0.3048)  
 cover3 %>% glimpse()
 rm(cover2)
 range(cover3$n_transects)

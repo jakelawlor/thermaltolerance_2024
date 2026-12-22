@@ -49,6 +49,11 @@ testdf <- data %>%
 mod <- find_regression_slopes(testdf)
 summary(mod)
 extract_slope(mod)
+extract_slope_q2.5(mod)
+extract_slope_q97.5(mod)
+extract_p(mod)
+extract_marginal_effects(mod)
+extract_marg
 
 
 
@@ -71,7 +76,7 @@ int_counts_models_fixed <- data %>%
 
 
 int_counts_models_fixed %>% distinct(organism) %>% pull
-# models for 25 species
+# models for 22 species
 
 int_counts_coefs <- int_counts_models_fixed %>%
   

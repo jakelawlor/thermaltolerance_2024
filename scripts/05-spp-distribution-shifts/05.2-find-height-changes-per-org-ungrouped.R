@@ -37,12 +37,16 @@ hs_quants <- pa_hs %>%
   group_by(organism, year, total_count) %>%
   
   # find distributions of height occurrences 
-  summarize(heightmax = max(tidalheight),
+  summarize(#total_year_count = n(),
+            heightmax = max(tidalheight),
             height95 = quantile(tidalheight,.95),
             heightmed = median(tidalheight),
             heightmean = mean(tidalheight),
             height05 = quantile(tidalheight,.05),
             heightmin = min(tidalheight)) %>%
+  
+  # filter out individual years with <5 counts
+  #filter(total_year_count > 5) %>%
   
   # filter to organisms present in 10+ years
   group_by(organism) %>%
@@ -399,7 +403,7 @@ trends_p <- pa_hs %>%
              y = tidalheight)) +
   ggthemes::theme_few() +
   geom_point(size = .01, alpha = .2,
-             position = position_jitter(width = .4, height = .15),
+             position = position_jitter(width = .4, height = .01),
              color = "grey10",
              shape = 16) +
   
@@ -590,6 +594,10 @@ library(reactable)
 library(reactablefmtr)
 mods_all_annotate %>% filter(p_value <= .05) %>%
   distinct(organism)
+
+# save out to add to species' table
+saveRDS(mods_all_annotate,
+        file = "outputs/r2_response/elevation_shifts.rds")
 
 mods_all_annotate %>%
   mutate(p_value = round(p_value,3),

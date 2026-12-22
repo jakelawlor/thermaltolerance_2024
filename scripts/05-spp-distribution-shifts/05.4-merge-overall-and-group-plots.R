@@ -38,7 +38,7 @@ p_unfilt <- ((
                                    size = 7),
         plot.title = element_text(size = 10),
         panel.grid = element_blank(),
-        plot.margin = margin(r = 20,0,0,0,"pt"))
+        plot.margin = ggplot2::margin(r = 20,0,0,0,"pt"))
 
 
 p_unfilt + ggview::canvas(8,2.9)
@@ -71,7 +71,7 @@ p_inside_domain <- ((
                                    size = 7),
         plot.title = element_text(size = 10),
         panel.grid = element_blank(),
-        plot.margin = margin(r = 20,0,0,0,"pt"))
+        plot.margin = ggplot2::margin(r = 20,0,0,0,"pt"))
 
 
 
